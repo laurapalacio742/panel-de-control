@@ -1,0 +1,40 @@
+<header class="blue-header">
+  <h1>Panel de Control de Cursos</h1>
+  <p>Gestión interna de oferta formativa</p>
+</header>
+
+<div class="container">
+  <section class="card">
+    <h2>Registrar nuevo curso</h2>
+    <input type="text" [(ngModel)]="newCourse.name" placeholder="Nombre del curso">
+    <input type="number" [(ngModel)]="newCourse.duration" placeholder="Duración (horas)">
+    <select [(ngModel)]="newCourse.level">
+      <option value="Básico">Básico</option>
+      <option value="Intermedio">Intermedio</option>
+      <option value="Avanzado">Avanzado</option>
+    </select>
+    <button (click)="saveCourse()" class="btn-primary">Agregar curso</button>
+  </section>
+
+  <section class="card">
+    <h2>Cursos registrados</h2>
+    <p *ngIf="courses.length === 0">No hay cursos registrados.</p>
+
+    <div *ngFor="let c of courses" class="course-item">
+      <div>
+        <h3>{{ c.name }}</h3>
+        <p>Duración: {{ c.duration }} horas</p>
+        <span class="badge" [ngClass]="c.status === 'Activo' ? 'bg-green' : 'bg-red'">
+          {{ c.status }}
+        </span>
+      </div><div class="course-actions">
+  <button (click)="toggle(c.id)" 
+          [ngClass]="c.status === 'Activo' ? 'btn-warn' : 'btn-success'">
+    {{ c.status === 'Activo' ? 'Desactivar' : 'Activar' }}
+  </button>
+  
+  <button (click)="remove(c.id)" class="btn-danger">Eliminar</button>
+</div>
+    </div>
+  </section>
+</div>
